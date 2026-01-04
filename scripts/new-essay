@@ -1,0 +1,58 @@
+#!/usr/bin/env  bash
+
+# --- CONFIGURATION ---
+# Path where you keep your master files (Change this if needed)
+TEMPLATE_PATH="$HOME/Templates/essay"
+TEMPLATE_FILE="template.tex"
+BIB_FILE="references.bib"
+
+# Editor to open after creating
+EDITOR="nvim"
+
+# --- SCRIPT LOGIC ---
+
+# 1. Check if a project name was provided
+if [ -z "$1" ]; then
+  echo "Error: No project name provided."
+  echo "Usage: new-essay <project_name>"
+  exit 1
+fi
+
+PROJECT_NAME="$1"
+TARGET_DIR="./$PROJECT_NAME"
+
+# 2. Check if the directory already exists to prevent overwriting
+if [ -d "$TARGET_DIR" ]; then
+  echo "Error: Directory '$PROJECT_NAME' already exists."
+  exit 1
+fi
+
+# 3. Create the folder
+echo "Creating folder '$PROJECT_NAME'..."
+mkdir -p "$TARGET_DIR"
+
+# 4. Copy the template file and rename it to the project name
+if [ -f "$TEMPLATE_PATH/$TEMPLATE_FILE" ]; then
+  cp "$TEMPLATE_PATH/$TEMPLATE_FILE" "$TARGET_DIR/$PROJECT_NAME.tex"
+else
+  echo "Error: Master template not found at $TEMPLATE_PATH/$TEMPLATE_FILE"
+  rmdir "$TARGET_DIR" # Clean up empty dir
+  exit 1
+fi
+
+# 5. Copy the dummy bibliography
+if [ -f "$TEMPLATE_PATH/$BIB_FILE" ]; then
+  cp "$TEMPLATE_PATH/$BIB_FILE" "$TARGET_DIR/references.bib"
+else
+  echo "Warning: Master bibliography not found. Created project without it."
+fi
+
+# 6. Success Message
+echo "✅ Project initialized successfully!"
+echo "   Location: $TARGET_DIR/$PROJECT_NAME.tex"
+
+# 7. (Optional) Enter directory and open editor
+cd "$TARGET_DIR" || exit
+if [ ! -z "$EDITOR" ]; then
+  $EDITOR "$PROJECT_NAME.tex"
+fi

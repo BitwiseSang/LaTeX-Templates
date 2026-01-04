@@ -1,0 +1,142 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- 1. Typography & Language ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{microtype} % Subtle adjustments for perfect spacing
+\usepackage{ebgaramond} % The primary serif font (Classic, timeless)
+\usepackage[cmintegrals,cmbraces]{newtxmath} % Math font matches Garamond
+
+\usepackage{titlesec}
+\usepackage{titling}
+
+% --- 2. Page Layout ---
+\usepackage{geometry}
+\geometry{
+    top=3cm,
+    bottom=3cm,
+    left=3.5cm,
+    right=3.5cm,
+    heightrounded, % Ensures an integer number of lines
+}
+\linespread{1.15} % Slightly more space between lines for readability
+
+% --- 3. Colors ---
+\usepackage{xcolor}
+\definecolor{accent}{RGB}{80, 0, 0} % A deep red for titles/accents
+\definecolor{graytext}{RGB}{80, 80, 80}
+
+% --- 4. Headers & Footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textit{\small \thetitle}} % Running title in italics
+\fancyfoot[C]{\small \thepage}
+\renewcommand{\headrulewidth}{0pt} % Remove the header line for a cleaner look
+
+% --- 5. Title & Section Styling ---
+% Custom Title Block
+\pretitle{\begin{center}\vspace{-1cm}\LARGE\itshape}
+\posttitle{\end{center}\vspace{-0.5cm}}
+\preauthor{\begin{center}\large\scshape}
+\postauthor{\end{center}}
+\predate{\begin{center}\small\color{graytext}}
+\postdate{\end{center}\vspace{1cm}\hrule\vspace{1cm}}
+
+% Section Styling (I. Section Name)
+% \titleformat{\section}[block]{\centering\normalfont\Large\scshape\color{accent}}{\thesection.}{1em}{}
+\titleformat{\section}[block]{\centering\normalfont\Large\scshape\color{accent}}{}{0pt}{}
+\titleformat{\subsection}[block]{\centering\normalfont\large\itshape}{}{0pt}{}
+% \titleformat{\subsection}[block]{\centering\normalfont\large\itshape}{\thesubsection}{1em}{}
+
+% --- 6. Custom Environments ---
+
+% A "Pull Quote" for emphasizing philosophical statements
+\usepackage{mdframed}
+\newmdenv[
+  topline=false, bottomline=false,
+  rightline=false, leftline=true,
+  linewidth=2pt, linecolor=accent,
+  backgroundcolor=white,
+  innerleftmargin=15pt,
+  skipabove=20pt, skipbelow=20pt
+]{sidenote}
+
+% A separator for "rambling" breaks (asterisms)
+\newcommand{\divider}{
+    \begin{center}
+        \vspace{1em}
+        {\color{accent} $\ast \quad \ast \quad \ast$}
+        \vspace{1em}
+    \end{center}
+}
+
+% --- 7. Hyperlinks (Subtle) ---
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accent,
+    citecolor=accent,
+    urlcolor=accent
+}
+
+% --- Bibliography Settings ---
+\usepackage[style=authoryear, backend=biber]{biblatex} % "authoryear" style is common in humanities
+\addbibresource{references.bib} % Tells LaTeX where your database is
+
+\newcommand{\myTitle}{The Architecture of Thought}
+\fancyhead[C]{\textit{\small \myTitle}}
+% =========================================
+% DOCUMENT CONTENT BEGINS HERE
+% =========================================
+
+\title{\myTitle} % Your Title
+\author{Your Name} % Your Name
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+    \noindent \textit{Abstract:} A brief summary of what this specific entry or essay is about. This area is perfect for setting the context of your thoughts before diving into the main arguments.
+\end{abstract}
+
+\section{On the Nature of Clarity}
+
+Philosophy often begins where certainty ends. In the quiet moments of the morning, when the world has not yet rushed in to fill the silence with noise, we find ourselves confronting the raw texture of existence. As Descartes famously argued, we must doubt everything to find the truth \parencite{descartes1637}.
+
+Even in the modern era, questions of consciousness persist \parencite{turing1950}.
+
+Writing is not merely the recording of thought; it is the \textit{scaffolding} upon which thought is built. When we ramble, we are not lost; we are exploring the perimeter of what we know.
+
+\begin{sidenote}
+    "To write is to carve a new path through the forest of one's own mind. The trees are old, but the path is always new."
+\end{sidenote}
+
+\subsection{The Fragmented Self}
+
+We often perceive ourselves as singular entities, yet our internal monologue suggests a chorus. There is the self that experiences, and the self that narrates. The tension between these two is where the "rambling" lives—it is the negotiator between impulse and reason.
+
+\divider
+
+\section{The Digital Panopticon}
+
+Moving away from the abstract, consider how modern technology shapes this internal dialogue. When we externalize our memory to digital devices, do we lose the capacity for deep introspection?
+
+\begin{enumerate}
+    \item \textbf{Distraction:} The constant pull of the immediate prevents the slow-cooking of ideas.
+    \item \textbf{Validation:} We write for an audience before we write for ourselves.
+    \item \textbf{Permanence:} The fear that a fleeting thought becomes a permanent record.
+\end{enumerate}
+
+\divider
+
+\section{Conclusion}
+
+Ultimately, the goal of this writing is not to find answers, but to refine the questions. As we structure our ramblings on this page, we structure the chaos within.
+
+\printbibliography[heading=bibintoc, title={References}]
+
+\end{document}
