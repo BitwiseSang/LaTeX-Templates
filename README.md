@@ -1,100 +1,426 @@
 # LaTeX-Templates
 
-A collection of LaTeX templates with scripts to kickstart your journey in LaTeX.
+A collection of elegant LaTeX templates with automation scripts to kickstart
+your writing workflow.
 
-Currently, this repository features a highly polished **"Architecture of Thought"** template—designed for philosophical essays, journals, and thought pieces—along with an automation script to instantly scaffold new projects.
+Currently, this repository features a highly polished **Essay Template**
+designed for:
 
-## 📂 Contents
+- Philosophical essays
+- Journals
+- Thought pieces
+- Long-form reflective writing
+- Academic-style personal essays
 
-* **`templates/essay/`**: Contains the source LaTeX files and bibliography.
-    * `template.tex`: The master LaTeX template (Garamond font, custom headers, sidenotes).
-    * `references.bib`: A dummy bibliography file to prevent compilation errors.
-* **`scripts/`**:
-    * `new-essay`: A Bash script to generate a new project folder, copy templates, and open your editor.
+The typography is inspired by classic print layouts and as such will provide you
+with that old school nostalgic vibe.
 
-## 🛠 Prerequisites
+---
 
-To use these templates and the script, you need a standard LaTeX environment:
+## Repository Structure
 
-* **LaTeX Distribution:** TeX Live (Linux), MacTeX (macOS), or MiKTeX (Windows).
-* **Biber:** Required for the bibliography.
-* **Bash:** The script runs in a bash terminal.
-
-**Linux (Debian/Ubuntu/Mint):**
-```bash
-sudo apt update
-sudo apt install texlive-latex-extra texlive-fonts-recommended texlive-bibtex-extra biber
+```text
+.
+├── templates/
+│   └── essay/
+│       ├── template.tex
+│       └── references.bib
+│
+├── scripts/
+│   └── new-essay
+│
+└── README.md
 ```
 
-## 🚀 Installation & Setup
+---
+
+## Requirements
+
+To use these templates, you need:
+
+- A LaTeX distribution
+- `biber` for bibliography management
+- Bash
+- _(Optional but recommended)_ `latexmk`
+
+---
+
+## Linux Installation Guide
+
+---
+
+### Ubuntu / Debian / Linux Mint
+
+Install the required packages:
+
+```bash
+sudo apt update
+
+sudo apt install \
+    texlive-latex-extra \
+    texlive-fonts-recommended \
+    texlive-fonts-extra \
+    texlive-bibtex-extra \
+    biber \
+    latexmk
+```
+
+---
+
+### Arch Linux / EndeavourOS / Manjaro
+
+Install the required packages:
+
+```bash
+sudo pacman -Syu
+
+sudo pacman -S \
+    texlive-basic \
+    texlive-latex \
+    texlive-latexextra \
+    texlive-fontsextra \
+    texlive-bibtexextra \
+    biber \
+    latexmk
+```
+
+---
+
+### Fedora
+
+```bash
+sudo dnf install \
+    texlive-scheme-medium \
+    texlive-collection-latexextra \
+    texlive-collection-fontsextra \
+    texlive-biber \
+    latexmk
+```
+
+---
+
+### openSUSE
+
+```bash
+sudo zypper install \
+    texlive \
+    texlive-latexextra \
+    texlive-biblatex \
+    biber \
+    latexmk
+```
+
+---
+
+## Recommended (Full Installation)
+
+If you frequently use LaTeX or want to avoid missing-package errors entirely,
+install the full TeX Live distribution.
+
+This is highly recommended for:
+
+- Academic writing
+- Thesis work
+- Scientific papers
+- Frequent template experimentation
+- Complex package ecosystems
+
+> ⚠️ Note:
+>
+> Full TeX installations are very large (multiple GBs), but they eliminate
+> nearly all missing-package issues.
+
+---
+
+### Ubuntu / Debian
+
+```bash
+sudo apt install texlive-full
+```
+
+---
+
+### Arch Linux
+
+```bash
+sudo pacman -S texlive-full
+```
+
+---
+
+## Installation & Setup
+
+---
 
 ### 1. Clone the Repository
+
+#### HTTPS
+
+```bash
+git clone https://github.com/BitwiseSang/LaTeX-Templates.git
+cd LaTeX-Templates
+```
+
+#### SSH
 
 ```bash
 git clone git@github.com:BitwiseSang/LaTeX-Templates.git
 cd LaTeX-Templates
 ```
 
-### 2. Set up the Template Directory
+---
 
-The script defaults to looking for templates in `~/Templates/essay`. You can either change this in the script or create the directory:
+### 2. Set Up the Template Directory
+
+The script expects templates inside:
+
+```text
+~/Templates/essay
+```
+
+Create the directory:
 
 ```bash
-# Create the storage directory
 mkdir -p ~/Templates/essay
+```
 
-# Copy the template files into it
+Copy the templates:
+
+```bash
 cp templates/essay/template.tex ~/Templates/essay/
 cp templates/essay/references.bib ~/Templates/essay/
-
 ```
+
+---
 
 ### 3. Install the Script
 
-Make the script executable and move it to your path so you can run it from anywhere.
+Make the script executable:
 
 ```bash
 chmod +x scripts/new-essay
+```
+
+Install it globally:
+
+```bash
 sudo cp scripts/new-essay /usr/local/bin/new-essay
 ```
 
-## ⌨️ Usage
+---
 
-To start a new writing project, simply open your terminal and run:
+## Usage
+
+Create a new essay project:
 
 ```bash
 new-essay MyProjectName
 ```
 
-**What happens next?**
+This automatically:
 
-1. A folder named `MyProjectName` is created in your current directory.
-2. `MyProjectName.tex` is created from the template.
-3. `references.bib` is copied over.
-4. The project is automatically opened in your default editor (default: Neovim).
+1. Creates a project folder
+2. Copies the template
+3. Copies the bibliography file
+4. Opens the project in your editor
 
-## ⚙️ Customization
+---
+
+## Compiling Documents
+
+---
+
+### Recommended Method (latexmk)
+
+Compile with:
+
+```bash
+latexmk -pdf MyProjectName.tex
+```
+
+This automatically handles:
+
+- Multiple LaTeX passes
+- Bibliography generation
+- References
+- Table of contents
+- Cross-references
+
+---
+
+### Continuous Preview Mode
+
+Automatically rebuild on save:
+
+```bash
+latexmk -pvc -pdf MyProjectName.tex
+```
+
+---
+
+### Manual Compilation
+
+If needed:
+
+```bash
+pdflatex MyProjectName.tex
+biber MyProjectName
+pdflatex MyProjectName.tex
+pdflatex MyProjectName.tex
+```
+
+---
+
+## Recommended Editor Setup
+
+---
+
+### Neovim + VimTeX
+
+Install:
+
+```bash
+sudo pacman -S zathura zathura-pdf-mupdf
+```
+
+Add VimTeX to your plugin manager:
+
+```lua
+{
+    "lervag/vimtex",
+    lazy = false,
+}
+```
+
+Useful shortcuts:
+
+| Command | Action           |
+| ------- | ---------------- |
+| `\ll`   | Compile          |
+| `\lv`   | View PDF         |
+| `\lk`   | Stop compilation |
+
+---
+
+### VS Code
+
+Recommended extensions:
+
+- LaTeX Workshop
+- Error Lens
+
+---
+
+## Customization
+
+---
 
 ### Changing the Default Editor
 
-The script is set to open **Neovim** by default. To change this to VS Code, Nano, or another editor:
+Open the script:
 
-1. Open the script: `sudo nano /usr/local/bin/new-essay`
-2. Find the line:
+```bash
+sudo nano /usr/local/bin/new-essay
+```
+
+Find:
+
 ```bash
 EDITOR="nvim"
-
 ```
-3. Change it to your preference (e.g., `EDITOR="code"` or `EDITOR="nano"`).
+
+Change it to:
+
+```bash
+EDITOR="code"
+```
+
+or:
+
+```bash
+EDITOR="nano"
+```
+
+---
 
 ### Changing the Template Location
 
-If you prefer to keep your templates elsewhere, edit the `TEMPLATE_PATH` variable at the top of the `new-essay` script.
+Modify:
+
+```bash
+TEMPLATE_PATH=
+```
+
+inside the script.
+
+---
+
+## Template Features
+
+The included essay template supports:
+
+- Elegant typography
+- Humanities-style essays
+- Bibliographies via BibLaTeX
+- Pull quotes / sidenotes
+- Minimalist headers
+- Styled section formatting
+- Beautiful print-oriented spacing
+
+---
+
+## Troubleshooting
+
+---
+
+### Missing `.sty` Files
+
+Example:
+
+```text
+! LaTeX Error: File `xxx.sty' not found.
+```
+
+Install extra packages.
+
+#### Arch Linux
+
+```bash
+sudo pacman -S texlive-latexextra texlive-fontsextra
+```
+
+#### Ubuntu/Debian
+
+```bash
+sudo apt install texlive-latex-extra texlive-fonts-extra
+```
+
+---
+
+### Bibliography Not Showing
+
+Make sure `biber` is installed:
+
+```bash
+biber --version
+```
+
+Then compile again.
+
+---
+
+### Check Installed Packages
+
+Example:
+
+```bash
+kpsewhich ebgaramond.sty
+```
+
+If it returns a path, the package is installed correctly.
+
+---
 
 ## 📄 License
 
 MIT
-
-```
-
-```
