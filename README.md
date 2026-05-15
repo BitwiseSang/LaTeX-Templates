@@ -81,7 +81,7 @@ sudo pacman -S \
     texlive-fontsextra \
     texlive-bibtexextra \
     biber \
-    latexmk
+    texlive-meta
 ```
 
 ---
